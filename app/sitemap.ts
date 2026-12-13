@@ -1,45 +1,16 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { projects } from './lib/projects';
+import { site } from './lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://elygemesondev.com.br';
-
   return [
-    {
-      url: `${baseUrl}/`,
+    { url: `${site.url}/`, lastModified: new Date(), changeFrequency: 'monthly', priority: 1 },
+    { url: `${site.url}/projetos`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
+    ...projects.map((p) => ({
+      url: `${site.url}/projetos/${p.slug}`,
       lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/projetos/confinar`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/projetos/cronoar`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/projetos/gerador-relatorios`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/projetos/paa`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/projetos/sga-agro`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
+    })),
   ];
 }
-

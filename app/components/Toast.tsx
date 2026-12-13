@@ -2,87 +2,37 @@
 
 import { useEffect } from 'react';
 
-interface ToastProps {
-  message: string;
-  type: 'success' | 'error';
-  isVisible: boolean;
-  onClose: () => void;
-}
-
-export default function Toast({ message, type, isVisible, onClose }: ToastProps) {
+/** Aviso de confirmação. A região fica sempre na página para o leitor de tela anunciar a mensagem. */
+export default function Toast({ message, onClose }: { message: string; onClose: () => void }) {
   useEffect(() => {
-    if (isVisible) {
-      const timer = setTimeout(() => {
-        onClose();
-      }, 5000); // Fecha automaticamente após 5 segundos
-
-      return () => clearTimeout(timer);
-    }
-  }, [isVisible, onClose]);
-
-  if (!isVisible) return null;
+    if (!message) return;
+    const timer = setTimeout(onClose, 7000);
+    return () => clearTimeout(timer);
+  }, [message, onClose]);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 animate-slide-up">
-      <div
-        className={`flex items-center gap-4 px-6 py-4 rounded-lg shadow-2xl border backdrop-blur-sm ${
-          type === 'success'
-            ? 'bg-green-500/20 border-green-500/50 text-green-400'
-            : 'bg-red-500/20 border-red-500/50 text-red-400'
-        }`}
-      >
-        <div className="flex items-center gap-3">
-          {type === 'success' ? (
-            <svg
-              className="w-6 h-6 text-green-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-          ) : (
-            <svg
-              className="w-6 h-6 text-red-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-          )}
-          <p className="font-semibold">{message}</p>
-        </div>
-        <button
-          onClick={onClose}
-          className="ml-4 text-gray-400 hover:text-white transition-colors"
-        >
-          <svg
-            className="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M6 18L18 6M6 6l12 12"
-            />
+    <div
+      role="status"
+      className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex justify-center sm:inset-x-auto sm:bottom-6 sm:right-6"
+    >
+      {message && (
+        <div className="toast pointer-events-auto flex w-full max-w-md items-center gap-4 rounded-[10px] bg-ink py-3 pl-5 pr-3 text-paper shadow-lg">
+          <svg viewBox="0 0 24 24" className="size-6 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
-        </button>
-      </div>
+          <p className="flex-1 leading-snug">{message}</p>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fechar aviso"
+            className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md transition-colors hover:bg-petrol focus-visible:outline-paper"
+          >
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      )}
     </div>
   );
 }
-
