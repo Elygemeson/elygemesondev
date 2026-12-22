@@ -24,12 +24,17 @@ export default function FaqChat({ faq, whatsapp }: { faq: Faq[]; whatsapp: strin
   const pending = faq.filter((f) => !asked.includes(f.q));
   const add = (m: Omit<Message, 'id'>) => setMessages((list) => [...list, { ...m, id: nextId.current++ }]);
 
-  // Rola só a janela do chat até a última mensagem, sem mexer na página.
+  // Mostra a última mensagem. No computador, rola só a janela do chat; no celular, onde o chat
+  // não tem rolagem própria, a página desce apenas o necessário para a mensagem aparecer.
   useEffect(() => {
     const el = log.current;
     if (!el || messages.length === 1) return;
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollTo({ top: el.scrollHeight, behavior: still ? 'auto' : 'smooth' });
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    if (getComputedStyle(el).overflowY === 'visible') {
+      el.lastElementChild?.scrollIntoView({ block: 'nearest', behavior });
+    } else {
+      el.scrollTo({ top: el.scrollHeight, behavior });
+    }
   }, [messages, typing]);
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);

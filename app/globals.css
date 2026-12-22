@@ -640,11 +640,22 @@ p {
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
-    height: clamp(13rem, 36vh, 22rem);
     padding: 1.1rem 1rem;
-    overflow-y: auto;
-    overscroll-behavior: contain;
     color-scheme: dark;
+  }
+
+  /* Só no computador a conversa rola por dentro. No toque, uma área rolável dentro da página
+     prende o dedo; ali o chat cresce e a própria página rola. */
+  @media (min-width: 1024px) {
+    .chat-log {
+      height: clamp(13rem, 36vh, 22rem);
+      overflow-y: auto;
+    }
+  }
+
+  /* Ao rolar até uma resposta, ela não fica escondida atrás da Dock. */
+  .chat-row {
+    scroll-margin-bottom: calc(6.5rem + env(safe-area-inset-bottom));
   }
 
   .chat-row {
