@@ -13,7 +13,7 @@ export default function Toast({ message, onClose }: { message: string; onClose: 
   return (
     <div
       role="status"
-      className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex justify-center sm:inset-x-auto sm:bottom-6 sm:right-6"
+      className="pointer-events-none fixed inset-x-4 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-50 flex justify-center sm:inset-x-auto sm:right-6 lg:bottom-6"
     >
       {message && (
         <div className="toast pointer-events-auto flex w-full max-w-md items-center gap-4 rounded-[10px] bg-ink py-3 pl-5 pr-3 text-paper shadow-lg">

@@ -11,7 +11,7 @@ export default function Footer() {
   const year = new Date().toLocaleDateString('pt-BR', { year: 'numeric', timeZone: 'America/Fortaleza' });
 
   return (
-    <footer className="border-t border-line">
+    <footer className="border-t border-line pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0">
       <div className="wrap flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-soft">
           © {year} Ely Gemeson. Atendimento online para qualquer lugar.

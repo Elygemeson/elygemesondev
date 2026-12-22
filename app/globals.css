@@ -35,14 +35,15 @@ body {
   color: var(--color-ink);
 }
 
+/* Só o estilo da quebra: text-wrap inteiro também religaria a quebra e anularia o truncate. */
 h1,
 h2,
 h3 {
-  text-wrap: balance;
+  text-wrap-style: balance;
 }
 
 p {
-  text-wrap: pretty;
+  text-wrap-style: pretty;
 }
 
 ::selection {
@@ -269,10 +270,45 @@ p {
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
   }
 
+  /* Teclas como as de função do MacBook: símbolo em cima, nome pequeno embaixo */
+  .keyboard-keys {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.1rem, 1fr));
+    gap: 0.5rem;
+  }
+
   .keyboard-key {
-    flex: 1 0 auto;
-    min-height: 3.1rem;
-    padding: 0.5rem 0.85rem;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-height: 4.6rem;
+    padding: 0.6rem 0.4rem 0.5rem;
+    color: #d5d9e1;
+    font-size: 0.8rem;
+    text-align: center;
+    transition: color 0.2s, transform 0.09s, box-shadow 0.09s;
+  }
+
+  .keyboard-logo {
+    width: 1.65rem;
+    height: 1.65rem;
+    transition: color 0.2s, filter 0.2s;
+  }
+
+  /* Ícones de linha parecem mais leves que logos cheias: um pouco maiores e com traço mais forte. */
+  .keyboard-logo[stroke] {
+    width: 1.85rem;
+    height: 1.85rem;
+    margin-block: -0.1rem;
+    stroke-width: 1.9;
+  }
+
+  .keyboard-key:hover .keyboard-logo {
+    color: var(--brand);
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--brand) 45%, transparent));
+  }
+
+  .keyboard-key:hover {
+    color: #fff;
   }
 
   /* Moldura de notebook */
@@ -411,6 +447,294 @@ p {
 
   .group:hover .shot img {
     transform: scale(1.015);
+  }
+
+  /* Carrossel de frases: a trilha sai da coluna e vai até a borda da tela */
+  .needs-track {
+    --edge: max(1.25rem, calc((100% - 74rem) / 2 + 1.25rem));
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    padding: 0.5rem var(--edge) 1.5rem;
+    scrollbar-width: none;
+  }
+
+  /* Enquanto passa sozinha, o encaixe fica desligado para o movimento ser contínuo. */
+  .needs-track.is-drifting {
+    scroll-snap-type: none;
+  }
+
+  .needs-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .needs-item {
+    flex: 0 0 min(84vw, 22rem);
+    scroll-snap-align: start;
+  }
+
+  .needs-card {
+    /* Prende ao card o texto só para leitores de tela; sem isso ele escapa da trilha e alarga a página. */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.5rem 1.5rem 0;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background: #fff;
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.25s, box-shadow 0.3s;
+  }
+
+  .needs-card:hover,
+  .needs-card:focus-visible {
+    transform: translateY(-6px);
+    border-color: #a9a59a;
+    box-shadow: 0 18px 40px -24px rgb(23 28 39 / 0.45);
+  }
+
+  .needs-art .flow-art {
+    width: 4.5rem;
+    height: 4.5rem;
+    padding: 0.4rem;
+    border-color: var(--color-line);
+    color: var(--color-soft);
+  }
+
+  .needs-card:is(:hover, :focus-visible, [data-active]) .flow-art {
+    border-color: var(--color-copper);
+    color: var(--color-ink);
+  }
+
+  .needs-card:is(:hover, :focus-visible, [data-active]) :is(.flow-part, .flow-fill) {
+    stroke: var(--color-copper);
+    opacity: 1;
+  }
+
+  .needs-card:is(:hover, :focus-visible, [data-active]) .flow-fill {
+    fill: var(--color-copper);
+  }
+
+  .needs-shot {
+    display: block;
+    height: 9.5rem;
+    margin-top: auto;
+    padding: 6px 6px 0;
+    border-radius: 10px 10px 0 0;
+    background: var(--color-night);
+    transform: translateY(14px);
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .needs-shot img {
+    border-radius: 5px 5px 0 0;
+  }
+
+  .needs-card:is(:hover, :focus-visible) .needs-shot {
+    transform: none;
+  }
+
+  .needs-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-inline: -1.5rem;
+    padding: 1rem 1.5rem;
+    background: var(--color-night);
+    color: var(--color-paper);
+    font-weight: 600;
+  }
+
+  .needs-card:is(:hover, :focus-visible) .needs-foot svg {
+    color: var(--color-copper-light);
+    transform: translateX(4px);
+  }
+
+  .needs-foot svg {
+    transition: transform 0.25s, color 0.25s;
+  }
+
+  /* Progresso: contatos ligados por uma trilha que se energiza até o card atual */
+  .needs-trace {
+    display: flex;
+    align-items: center;
+  }
+
+  .needs-trace li {
+    display: flex;
+    align-items: center;
+  }
+
+  .needs-trace li + li::before {
+    content: '';
+    width: clamp(0.5rem, 3vw, 2.25rem);
+    height: 2px;
+    background: linear-gradient(var(--color-copper), var(--color-copper)) left / var(--fill, 0%) 100% no-repeat
+      var(--color-line);
+    transition: background-size 0.35s;
+  }
+
+  .needs-trace li:has(> [data-lit])::before {
+    --fill: 100%;
+  }
+
+  .needs-trace button {
+    display: grid;
+    place-items: center;
+    width: clamp(1.5rem, 6vw, 1.75rem);
+    height: 2.75rem;
+    cursor: pointer;
+  }
+
+  .needs-trace button::after {
+    content: '';
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 2px solid #a9a59a;
+    border-radius: 3px;
+    transition: background-color 0.25s, border-color 0.25s, transform 0.25s;
+  }
+
+  .needs-trace [data-lit]::after {
+    border-color: var(--color-copper);
+    background: var(--color-copper);
+  }
+
+  .needs-trace [aria-current]::after {
+    transform: scale(1.3);
+    box-shadow: 0 0 0 4px rgb(181 101 43 / 0.18);
+  }
+
+  /* Perguntas frequentes em forma de chat, na mesma janela escura do teclado e da Dock */
+  .chat {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--color-night);
+    color: var(--color-paper);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 24px 50px -30px rgb(23 28 39 / 0.6);
+  }
+
+  .chat-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  }
+
+  .chat-avatar {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
+
+  .chat-log {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    height: clamp(13rem, 36vh, 22rem);
+    padding: 1.1rem 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color-scheme: dark;
+  }
+
+  .chat-row {
+    display: flex;
+  }
+
+  /* Como num chat de verdade, as mensagens começam embaixo, perto das perguntas. */
+  .chat-row:first-child {
+    margin-top: auto;
+  }
+
+  .chat-row-you {
+    justify-content: flex-end;
+  }
+
+  .chat-bubble {
+    max-width: min(34rem, 86%);
+    padding: 0.7rem 0.95rem;
+    border-radius: 16px 16px 16px 5px;
+    background: #262d3c;
+    line-height: 1.5;
+  }
+
+  .chat-bubble-you {
+    border-radius: 16px 16px 5px 16px;
+    background: var(--color-copper-light);
+    color: var(--color-night);
+    font-weight: 600;
+  }
+
+  .chat-action {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: fit-content;
+    margin-top: 0.6rem;
+    color: var(--color-copper-light);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .chat-typing {
+    display: flex;
+    gap: 0.3rem;
+    padding-block: 0.95rem;
+  }
+
+  .chat-typing i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--color-mist);
+  }
+
+  .chat-options {
+    padding: 0.9rem 1rem 1rem;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    background: rgb(255 255 255 / 0.03);
+  }
+
+  .chat-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  .chat-option:hover {
+    border-color: var(--color-copper-light);
+    background: rgb(232 168 112 / 0.1);
+  }
+
+  .chat-option:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+
+  .chat :focus-visible {
+    outline-color: var(--color-copper-light);
   }
 
   /* Caminho da informação: uma coluna por parada em telas largas */
@@ -572,6 +896,118 @@ p {
   }
 }
 
+/* Dock do celular: vidro escuro, como a do macOS, presa ao rodapé */
+.dock {
+  --tile: clamp(2.3rem, 10.5vw, 2.75rem);
+  position: fixed;
+  left: 50%;
+  bottom: calc(0.6rem + env(safe-area-inset-bottom));
+  z-index: 45;
+  translate: -50% 0;
+  transition: translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.dock[data-hidden] {
+  translate: -50% calc(100% + 1.5rem + env(safe-area-inset-bottom));
+}
+
+.dock ul {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(0.15rem, 1.2vw, 0.45rem);
+  padding: 0.45rem 0.45rem 0.3rem;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 1.4rem;
+  background: rgb(23 28 39 / 0.78);
+  /* O anel escuro externo separa a Dock também das seções escuras. */
+  box-shadow: 0 0 0 1px rgb(5 7 11 / 0.5), 0 14px 34px -12px rgb(12 15 22 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(16px) saturate(1.6);
+}
+
+.dock-item {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  width: calc(var(--tile) + 0.3rem);
+  padding-bottom: 0.55rem;
+  color: var(--color-mist);
+}
+
+.dock-tile {
+  display: grid;
+  place-items: center;
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: 28%;
+  background: linear-gradient(#2a3142, #12161f);
+  color: var(--color-copper-light);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 2px 4px rgb(0 0 0 / 0.3);
+  transform: scale(var(--grow, 1));
+  transform-origin: bottom;
+  transition: transform 0.18s ease-out;
+}
+
+.dock-label {
+  font-size: clamp(0.6rem, 2.7vw, 0.68rem);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Ponto do app aberto: a seção ou página atual */
+.dock-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0.05rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-copper-light);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.dock-item[aria-current] {
+  color: var(--color-paper);
+}
+
+.dock-item[aria-current]::after {
+  opacity: 1;
+}
+
+.dock-divider {
+  align-self: stretch;
+  width: 1px;
+  margin: 0.3rem 0.15rem 0.85rem;
+  background: rgb(255 255 255 / 0.18);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dock-item[data-bounce] .dock-tile {
+    animation: dock-bounce 0.6s ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock,
+  .dock-tile {
+    transition: none;
+  }
+}
+
+@keyframes dock-bounce {
+  30% {
+    translate: 0 -14px;
+  }
+  55% {
+    translate: 0 0;
+  }
+  75% {
+    translate: 0 -5px;
+  }
+}
+
 /* Entrada suave ao rolar. Sem suporte ou com movimento reduzido, o conteúdo já aparece pronto. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -620,6 +1056,73 @@ p {
 
   .mac[data-open] .mac-lid {
     animation-play-state: running;
+  }
+}
+
+/* Digitação: cada tecla afunda e acende na cor da marca, em sequência, uma única vez. */
+@media (prefers-reduced-motion: no-preference) {
+  .keyboard[data-typing] .keyboard-key {
+    animation: key-press 0.5s ease-out calc(var(--i) * 85ms) both;
+  }
+
+  .keyboard[data-typing] .keyboard-logo {
+    animation: key-glow 0.9s ease-out calc(var(--i) * 85ms) both;
+  }
+}
+
+@keyframes key-press {
+  15% {
+    transform: translateY(3px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px #05070b, 0 1px 0 #05070b;
+  }
+  45% {
+    transform: none;
+  }
+}
+
+@keyframes key-glow {
+  15%,
+  45% {
+    color: var(--brand);
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--brand) 55%, transparent));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chat-row {
+    animation: bubble 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .chat-typing i {
+    animation: typing 1s ease-in-out infinite;
+  }
+
+  .chat-typing i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .chat-typing i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+@keyframes bubble {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: none;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
   }
 }
 

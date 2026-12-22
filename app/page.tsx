@@ -4,7 +4,10 @@ import { ChipLink, TraceLink } from './components/Buttons';
 import CircuitSteps from './components/CircuitSteps';
 import ContactForm from './components/ContactForm';
 import CountUp from './components/CountUp';
+import FaqChat from './components/FaqChat';
+import FlowArt from './components/FlowArt';
 import Keyboard from './components/Keyboard';
+import NeedsCarousel from './components/NeedsCarousel';
 import { ProjectCover } from './components/ProjectCard';
 import { getProject } from './lib/projects';
 import { jsonLd, site, whatsapp } from './lib/site';
@@ -21,31 +24,37 @@ const needs = [
     need: 'Minha equipe perde tempo com planilhas e papel',
     answer: 'Crio um sistema único para registrar, acompanhar e comunicar, com cada informação no seu lugar.',
     slug: 'pac-cisternas',
+    art: 'form' as const,
   },
   {
     need: 'Quero vender ou receber inscrições pela internet',
     answer: 'Desenvolvo o site e o painel de gestão juntos, para o cliente comprar e a equipe acompanhar.',
     slug: 'cronoar',
+    art: 'payment' as const,
   },
   {
     need: 'Tenho dados, mas não consigo decidir com eles',
     answer: 'Transformo registros em dashboards e relatórios que mostram onde agir primeiro.',
     slug: 'sga-agro',
+    art: 'dashboard' as const,
   },
   {
     need: 'Meus equipamentos não conversam com o sistema',
     answer: 'Programo a ligação entre leitores, computadores, banco de dados e site.',
     slug: 'cronoar-sensor',
+    art: 'chip' as const,
   },
   {
     need: 'Quero lançar um sistema por assinatura',
     answer: 'Ajudo a transformar o conhecimento do seu setor em um produto que outras empresas usam.',
     slug: 'contimiza',
+    art: 'export' as const,
   },
   {
     need: 'Meu projeto precisa de direção técnica',
     answer: 'Como tech lead, defino o que cada parte deve fazer, conecto o time, testo e valido.',
     slug: 'rma',
+    art: 'chat' as const,
   },
 ];
 
@@ -184,28 +193,27 @@ export default function Home() {
         </ul>
       </section>
 
-      <section id="solucoes" className="wrap py-20 md:py-24">
-        <div className="max-w-3xl">
+      <section id="solucoes" className="py-20 md:py-24">
+        <div className="wrap max-w-3xl">
           <h2 className="h2">Como posso ajudar a sua empresa?</h2>
-          <p className="mt-4 text-lg text-soft">
-            Procure abaixo a frase que você já disse. Para cada uma, há um projeto real que resolveu algo parecido.
-          </p>
+          <p className="mt-4 text-lg text-soft">Deslize e encontre a frase que você já disse. Cada uma leva a um projeto real.</p>
         </div>
-        <ul className="mt-12 border-t border-line">
-          {needs.map((n) => (
-            <li key={n.need} className="border-b border-line">
-              <Link
-                href={`/projetos/${n.slug}`}
-                className="group grid gap-2 py-7 md:grid-cols-[1.1fr_1.2fr_auto] md:items-baseline md:gap-10"
-              >
-                <span className="text-xl font-semibold leading-snug tracking-tight">{n.need}</span>
-                <span className="text-soft">{n.answer}</span>
-                <span className="link mt-1 justify-self-start md:mt-0 md:w-40">{getProject(n.slug)?.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-10 text-lg">
+        <div className="mt-12">
+          <NeedsCarousel
+            cards={needs.map((n) => {
+              const project = getProject(n.slug)!;
+              return {
+                need: n.need,
+                answer: n.answer,
+                href: `/projetos/${n.slug}`,
+                project: project.name,
+                art: <FlowArt name={n.art} />,
+                cover: project.cover,
+              };
+            })}
+          />
+        </div>
+        <p className="wrap mt-10 text-lg">
           Não encontrou o seu caso?{' '}
           <a
             href={whatsapp('Olá, Ely! Vi o seu site e quero contar um problema da minha empresa.')}
@@ -310,27 +318,11 @@ export default function Home() {
 
       <section id="duvidas" className="border-t border-line">
         <div className="wrap grid gap-10 py-20 md:py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-          <h2 className="h2">Perguntas de quem está pensando em contratar</h2>
-          <div className="border-t border-line">
-            {faq.map((f) => (
-              <details key={f.q} className="group border-b border-line">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold leading-snug [&::-webkit-details-marker]:hidden">
-                  {f.q}
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="size-5 shrink-0 transition-transform duration-200 group-open:rotate-45"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </summary>
-                <p className="max-w-[62ch] pb-6 text-soft">{f.a}</p>
-              </details>
-            ))}
+          <div>
+            <h2 className="h2">Perguntas de quem está pensando em contratar</h2>
+            <p className="mt-4 max-w-[40ch] text-lg text-soft">Toque em uma pergunta e eu respondo no chat.</p>
           </div>
+          <FaqChat faq={faq} whatsapp={whatsapp('Olá, Ely! Vi as perguntas no seu site e tenho outra dúvida.')} />
         </div>
       </section>
 

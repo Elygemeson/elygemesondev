@@ -105,8 +105,8 @@ export const projects: Project[] = [
     access: 'Sistema local, instalado nos computadores da equipe de prova. Não tem link público.',
     stats: [
       { value: '1', label: 'botão para enviar os resultados ao site' },
-      { value: '254', label: 'atletas inscritos na prova mostrada nas telas' },
-      { value: '230', label: 'chips lidos nessa mesma prova' },
+      { value: 'Centenas', label: 'de chips lidos nas corridas da Cronoar' },
+      { value: 'Centenas', label: 'de atletas inscritos e vinculados aos seus chips' },
     ],
     problem: [
       'Na linha de chegada não existe segunda chance: o atleta passa e o tempo precisa ser registrado naquele instante.',
@@ -333,7 +333,7 @@ export const projects: Project[] = [
     headline: 'Do extrato bancário ao arquivo contábil em cinco passos',
     summary:
       'Sistema por assinatura que ajuda escritórios de contabilidade a importar extratos, classificar lançamentos e fechar a conciliação.',
-    role: 'Desenvolvimento do produto',
+    role: 'Desenvolvimento do produto, em parceria com um desenvolvedor front-end e um especialista em contabilidade',
     stack: ['SaaS', 'Importação OFX e PDF', 'Regras automáticas'],
     link: 'https://www.contimiza.com.br/',
     stats: [

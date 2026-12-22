@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Schibsted_Grotesk } from 'next/font/google';
+import Dock from './components/Dock';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import { projects } from './lib/projects';
@@ -46,7 +47,8 @@ export const metadata: Metadata = {
 /** Refaz as páginas uma vez por dia, para o ano do rodapé virar sem precisar publicar de novo. */
 export const revalidate = 86400;
 
-export const viewport: Viewport = { themeColor: '#f7f6f3' };
+/** viewportFit cover libera a área do gesto do iPhone para a Dock respeitar com safe-area. */
+export const viewport: Viewport = { themeColor: '#f7f6f3', viewportFit: 'cover' };
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -133,6 +135,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header projects={projects.map(({ slug, name, sector }) => ({ slug, name, sector }))} />
         <main id="conteudo">{children}</main>
         <Footer />
+        <Dock />
       </body>
     </html>
   );

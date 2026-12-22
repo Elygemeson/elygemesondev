@@ -1,7 +1,4 @@
-'use client';
-
 import Link from 'next/link';
-import { useState } from 'react';
 import { whatsapp } from '../lib/site';
 import { ChipLink } from './Buttons';
 import CommandMenu, { type MenuProject } from './CommandMenu';
@@ -13,16 +10,12 @@ const links = [
   { href: '/#duvidas', label: 'Dúvidas' },
 ];
 
+/** No celular e no tablet a navegação fica na Dock; aqui sobram a marca e o contato. */
 export default function Header({ projects }: { projects: MenuProject[] }) {
-  const [open, setOpen] = useState(false);
-
   return (
-    <header
-      className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur"
-      onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
-    >
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
       <div className="wrap flex h-18 items-center justify-between gap-2 min-[380px]:gap-4">
-        <Link href="/" className="flex items-center gap-2 font-semibold leading-tight min-[380px]:gap-3 min-[380px]:whitespace-nowrap" onClick={() => setOpen(false)}>
+        <Link href="/" className="flex items-center gap-2 font-semibold leading-tight min-[380px]:gap-3 min-[380px]:whitespace-nowrap">
           <svg viewBox="0 0 64 64" className="size-9" aria-hidden="true">
             <rect width="64" height="64" rx="13" fill="#1c1c1a" />
             <path
@@ -45,39 +38,10 @@ export default function Header({ projects }: { projects: MenuProject[] }) {
           <ChipLink href={whatsapp()}>Falar no WhatsApp</ChipLink>
         </nav>
 
-        <div className="-mr-2.5 flex items-center gap-2 lg:hidden">
-          <ChipLink href={whatsapp()} className="min-h-11 px-4 py-2 min-[380px]:px-5">
-            Conversar
-          </ChipLink>
-          <button
-            type="button"
-            className="grid size-11 cursor-pointer place-items-center rounded-md"
-            aria-expanded={open}
-            aria-controls="menu-mobile"
-            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
-            onClick={() => setOpen(!open)}
-          >
-            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d={open ? 'M6 6l12 12M18 6L6 18' : 'M4 8h16M4 16h16'} />
-            </svg>
-          </button>
-        </div>
+        <ChipLink href={whatsapp()} className="min-h-11 px-4 py-2 min-[380px]:px-5 lg:hidden">
+          Conversar
+        </ChipLink>
       </div>
-
-      <nav
-        id="menu-mobile"
-        aria-label="Menu"
-        hidden={!open}
-        className="border-t border-line lg:hidden"
-      >
-        <div className="wrap flex flex-col py-2">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className="py-3 text-lg" onClick={() => setOpen(false)}>
-              {l.label}
-            </Link>
-          ))}
-        </div>
-      </nav>
     </header>
   );
 }
